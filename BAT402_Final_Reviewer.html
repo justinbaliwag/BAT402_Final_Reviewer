@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAT 402: Fundamentals of Analytics Modeling - Final Exam Reviewer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    pre, code, .code-font { font-family: 'Fira Code', monospace; }
+    .rule-row { transition: border-color .15s ease, box-shadow .15s ease; }
+    .rule-row:hover { border-color: #a5b4fc; box-shadow: 0 2px 10px rgba(79,70,229,.06); }
+
+    /* Long R output lines break instead of pushing the page sideways */
+    pre, code, .code-font { overflow-wrap: anywhere; word-break: break-word; }
+    table { border-collapse: collapse; }
+
+    /* iPhone: never let the page scroll sideways */
+    html { -webkit-text-size-adjust: 100%; }
+    body { overflow-x: hidden; max-width: 100vw; }
+    main, section, header { min-width: 0; max-width: 100%; }
+
+    /* tabs scroll sideways on narrow screens, whatever the breakpoint */
+    nav.scroll-tabs { overflow-x: auto; scrollbar-width: none; }
+    nav.scroll-tabs::-webkit-scrollbar { display: none; }
+    @media (max-width: 640px) {
+      nav.scroll-tabs { flex-wrap: nowrap !important; }
+      nav.scroll-tabs > button { flex: 0 0 auto; white-space: nowrap; }
+    }
+
+    /* iPhone 13 and smaller: 16px inputs stop Safari from zooming on tap */
+    @media (max-width: 640px) {
+      input, select, textarea, button { font-size: 16px !important; }
+      main { padding-left: 0.75rem; padding-right: 0.75rem; }
+      /* tabs scroll sideways instead of wrapping into a tall block */
+      nav.scroll-tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      nav.scroll-tabs::-webkit-scrollbar { display: none; }
+      nav.scroll-tabs > button { flex: 0 0 auto; white-space: nowrap; }
+      .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .table-scroll table { min-width: 420px; }
+      /* tap targets are comfortable on a phone */
+      .tap { min-height: 40px; }
+
+      /* nothing may stretch the page past the screen */
+      header > div, main, section, nav { max-width: 100%; min-width: 0; }
+      header > div { flex-direction: column; align-items: stretch; gap: 10px; }
+      header h1 { font-size: 0.95rem; overflow-wrap: anywhere; }
+      header .flex.items-center { min-width: 0; }
+      nav.scroll-tabs { width: 100%; }
+      .card, section > div > div, section .rounded-2xl { min-width: 0; }
+      img, svg, table, pre { max-width: 100%; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-indigo-900 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3">
+      <div class="flex items-center space-x-3 min-w-0">
+        <div class="p-2.5 bg-indigo-700/60 rounded-xl border border-indigo-500/30 shrink-0">
+          <i class="fa-solid fa-chart-simple text-amber-400 text-xl"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold leading-tight tracking-tight">BAT 402: Fundamentals of Analytics Modeling</h1>
+          <p class="text-xs text-indigo-200">Final Exam Reviewer &bull; Learn, Try, Check</p>
+        </div>
+      </div>
+
+      <nav class="scroll-tabs flex flex-wrap gap-1 sm:gap-2 bg-indigo-950/70 p-1 rounded-xl text-[11px] sm:text-xs w-full lg:w-auto shrink-0">
+        <button onclick="switchTab('start')" id="tab-start" class="nav-tab px-3 py-1.5 rounded-lg font-medium transition text-white bg-indigo-700 shadow-sm flex items-center gap-1.5">
+          <i class="fa-solid fa-flag-checkered"></i> Start Here
+        </button>
+        <button onclick="switchTab('m4')" id="tab-m4" class="nav-tab px-3 py-1.5 rounded-lg font-medium transition text-indigo-200 hover:text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-truck-fast"></i> 04 Optimization
+        </button>
+        <button onclick="switchTab('m5')" id="tab-m5" class="nav-tab px-3 py-1.5 rounded-lg font-medium transition text-indigo-200 hover:text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-gauge-high"></i> 05 Evaluation
+        </button>
+        <button onclick="switchTab('m6')" id="tab-m6" class="nav-tab px-3 py-1.5 rounded-lg font-medium transition text-indigo-200 hover:text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-scale-balanced"></i> 06 Ethics
+        </button>
+        <button onclick="switchTab('exam')" id="tab-exam" class="nav-tab px-3 py-1.5 rounded-lg font-medium transition text-indigo-200 hover:text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-list-check"></i> Mock Exam
+        </button>
+        <button onclick="switchTab('checklist')" id="tab-checklist" class="nav-tab px-3 py-1.5 rounded-lg font-medium transition text-indigo-200 hover:text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-clipboard-check"></i> Last Day
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full">
+
+    <!-- ===================== START HERE ===================== -->
+    <section id="view-start" class="space-y-6">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="text-3xl font-bold text-indigo-700">50 <span class="text-base font-semibold">pts</span></div>
+          <p class="text-xs font-bold text-slate-900 mt-1">10 items, 5 points each</p>
+          <p class="text-xs text-slate-600 mt-1">Each item has small parts, and the points for every part are printed beside it.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-emerald-200 p-5 shadow-sm">
+          <div class="text-3xl font-bold text-emerald-700">No <span class="text-base font-semibold">coding</span></div>
+          <p class="text-xs font-bold text-slate-900 mt-1">You read, compute, and decide</p>
+          <p class="text-xs text-slate-600 mt-1">R programs and the output they produced are given. You answer from the output.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="text-3xl font-bold text-amber-600">Part I</div>
+          <p class="text-xs font-bold text-slate-900 mt-1">Reading model output &bull; 30 pts</p>
+          <p class="text-xs text-slate-600 mt-1">Optimization results, regression and validation results, and simulation results.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="text-3xl font-bold text-rose-600">Part II</div>
+          <p class="text-xs font-bold text-slate-900 mt-1">Evaluation &amp; responsible analytics &bull; 20 pts</p>
+          <p class="text-xs text-slate-600 mt-1">A short case about a classification model, its metrics, and the ethical questions around it.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-2">
+            <i class="fa-solid fa-check-double text-indigo-600"></i> How answers are checked
+          </h3>
+          <ul class="text-xs text-slate-700 space-y-2">
+            <li class="flex gap-2"><i class="fa-solid fa-angle-right text-indigo-400 mt-0.5"></i><span>Answers are short: a value, a name, a yes or no, a decision, or one sentence.</span></li>
+            <li class="flex gap-2"><i class="fa-solid fa-angle-right text-indigo-400 mt-0.5"></i><span>When a part asks you to <strong>show your computation or formula</strong>, an answer without it gets no credit for that part.</span></li>
+            <li class="flex gap-2"><i class="fa-solid fa-angle-right text-indigo-400 mt-0.5"></i><span>A decision such as accept or reject has to agree with your own numbers, so a correct method still earns credit even if an earlier value was off.</span></li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-2">
+            <i class="fa-solid fa-pen-ruler text-amber-600"></i> Bring these habits
+          </h3>
+          <ul class="text-xs text-slate-700 space-y-2">
+            <li class="flex gap-2"><i class="fa-solid fa-angle-right text-amber-500 mt-0.5"></i><span>Write units: PHP, mL, minutes, cups, %, points.</span></li>
+            <li class="flex gap-2"><i class="fa-solid fa-angle-right text-amber-500 mt-0.5"></i><span>Keep at least two decimal places while computing, then round the final answer.</span></li>
+            <li class="flex gap-2"><i class="fa-solid fa-angle-right text-amber-500 mt-0.5"></i><span>Read the order of values in R output carefully. The <strong>solution</strong> follows the order of the objective; the <strong>shadow prices</strong> follow the order of the constraints.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5">
+        <h3 class="text-sm font-bold text-indigo-950 mb-2">How to use this reviewer</h3>
+        <p class="text-xs text-indigo-900">
+          Each module works the same way: you see the <strong>numbers you will be asked for</strong>, then the <strong>rule in one line</strong>,
+          then a <strong>worked example from your own PDF</strong>, then you <strong>answer it yourself</strong> in a text box.
+          Type your answer, press <strong>Check</strong>, and the full solution opens when you get it right. Stuck? Press <strong>Hint</strong>.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ===================== MODULE 4 ===================== -->
+    <section id="view-m4" class="hidden space-y-6">
+
+      <div class="bg-indigo-900 rounded-2xl p-5 text-white shadow-sm">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">Module 04 &bull; Optimization Modeling</span>
+        <h2 class="text-xl font-bold mt-0.5">Linear programming with lpSolve, slack, shadow prices, valid ranges</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 text-center">
+          <div class="bg-indigo-800/60 rounded-xl p-3 border border-indigo-600/40">
+            <div class="text-lg font-bold text-amber-300">PHP 5,300</div>
+            <div class="text-[10px] text-indigo-200 mt-0.5">best objective value (objval)</div>
+          </div>
+          <div class="bg-indigo-800/60 rounded-xl p-3 border border-indigo-600/40">
+            <div class="text-lg font-bold text-amber-300">2,500 g</div>
+            <div class="text-[10px] text-indigo-200 mt-0.5">flour actually used</div>
+          </div>
+          <div class="bg-indigo-800/60 rounded-xl p-3 border border-indigo-600/40">
+            <div class="text-lg font-bold text-amber-300">PHP 15 / min</div>
+            <div class="text-[10px] text-indigo-200 mt-0.5">shadow price of oven time</div>
+          </div>
+          <div class="bg-indigo-800/60 rounded-xl p-3 border border-indigo-600/40">
+            <div class="text-lg font-bold text-amber-300">200 g</div>
+            <div class="text-[10px] text-indigo-200 mt-0.5">flour left (slack)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5 text-xs text-slate-200 code-font shadow-sm">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+          <span class="text-slate-400 font-sans text-[11px]"><i class="fa-solid fa-terminal text-emerald-400 mr-2"></i>Reading this kind of output</span>
+          <span class="text-[10px] text-slate-500 font-sans">used in Practice A</span>
+        </div>
+        <div class="text-emerald-300">Max Profit: PHP 5300</div>
+        <div class="text-sky-300">[1] 50 20 <span class="text-slate-500"># values of P and E, same order as obj</span></div>
+        <pre class="mt-2 text-slate-300 overflow-x-auto">  Constraint Slack Shadow Valid_From Valid_To
+1      Flour   200      0         NA       NA
+2   OvenTime     0     15        200      344
+3   Demand_P     0     10         20       80
+4   Demand_E    20      0         NA       NA</pre>
+        <p class="text-slate-400 mt-2 font-sans text-[11px]"><strong class="text-slate-200">NA</strong> under Valid_From and Valid_To means the shadow price is 0, so no range applies.</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-list-ol text-indigo-600"></i>
+        <h3 class="text-sm font-bold text-slate-900">The seven rules, each with the number from the output</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">01</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Know the three parts of an LP</p>
+              <p class="text-xs text-slate-600 mt-1">Decision variables (what you choose), the objective (what you maximize or minimize), and the constraints (the limits). Be able to say which number in a table belongs to which part.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">02</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Read the lpSolve result</p>
+              <p class="text-xs text-slate-600 mt-1"><code class="code-font text-indigo-700">result$objval</code> is the best objective value. <code class="code-font text-indigo-700">result$solution</code> lists the optimal values of the decision variables in the same order as <code class="code-font">obj</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">03</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Compute resource use by hand</p>
+              <p class="text-xs text-slate-600 mt-1">Multiply each coefficient by the optimal value and add: <code class="code-font text-indigo-700">= coefficient1 × x1 + coefficient2 × x2</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">04</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Slack tells you what is left</p>
+              <p class="text-xs text-slate-600 mt-1">Slack = limit − use. A slack of 0 means the constraint is <strong>binding</strong>: it is what stops the plan from earning more.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">05</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Shadow price = value of one more unit</p>
+              <p class="text-xs text-slate-600 mt-1">It is how much the objective changes when a constraint's limit goes up by one unit. A non-binding constraint has a shadow price of 0, because more of something you already have left over adds nothing.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">06</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Shadow prices have a valid range</p>
+              <p class="text-xs text-slate-600 mt-1"><code class="code-font text-indigo-700">duals.from</code> and <code class="code-font text-indigo-700">duals.to</code> give the range of the limit where the shadow price stays the same. If the new limit falls outside it, the shadow price can no longer be trusted for that change.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4 md:col-span-2">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">07</span>
+            <div class="flex-1">
+              <p class="text-sm font-semibold text-slate-900">Use shadow prices to make buying decisions</p>
+              <p class="text-xs text-slate-600 mt-1">Extra profit = units added × shadow price. Net gain = extra profit − cost of the extra units. <strong>Buy only if the net gain is positive and the new limit is still inside the valid range.</strong></p>
+              <div class="mt-2 bg-amber-50 border border-amber-200 rounded-lg p-2.5 text-[11px] text-amber-900 code-font">
+                20 extra minutes &times; PHP 15 = PHP 300 &rarr; 300 &minus; 250 = <strong>PHP 50 net gain</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="practice-A"></div>
+    </section>
+
+    <!-- ===================== MODULE 5 ===================== -->
+    <section id="view-m5" class="hidden space-y-6">
+
+      <div class="bg-indigo-900 rounded-2xl p-5 text-white shadow-sm">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">Module 05 &bull; Model Evaluation and Risk Analysis</span>
+        <h2 class="text-xl font-bold mt-0.5">RMSE and MAE, overfitting, cross-validation, what-if tables, Monte Carlo</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 text-center">
+          <div class="bg-indigo-800/60 rounded-xl p-3 border border-indigo-600/40">
+            <div class="text-lg font-bold text-amber-300">PHP 289</div>
+            <div class="text-[10px] text-indigo-200 mt-0.5">RMSE said in pesos</div>
+          </div>
+          <div class="bg-indigo-800/60 rounded-xl p-3 border border-indigo-600/40">
+            <div class="text-lg font-bold text-amber-300">30&ndash;40%</div>
+            <div class="text-[10px] text-indigo-200 mt-0.5">gap % that warns of overfitting</div>
+          </div>
+          <div class="bg-indigo-800/60 rounded-xl p-3 border border-indigo-600/40">
+            <div class="text-lg font-bold text-amber-300">86% vs 85%</div>
+            <div class="text-[10px] text-indigo-200 mt-0.5">model vs baseline accuracy</div>
+          </div>
+          <div class="bg-indigo-800/60 rounded-xl p-3 border border-indigo-600/40">
+            <div class="text-lg font-bold text-amber-300">8.4%</div>
+            <div class="text-[10px] text-indigo-200 mt-0.5">P(loss) from a simulation</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-list-ol text-indigo-600"></i>
+        <h3 class="text-sm font-bold text-slate-900">The nine rules, each with the number it produces</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">01</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">RMSE and MAE describe typical error in the outcome's own unit</p>
+              <p class="text-xs text-slate-600 mt-1">MAE is the average size of the errors. RMSE squares the errors first, so large misses count more. Both are "lower is better."</p>
+              <div class="mt-2 bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[11px] text-slate-700">Test MAE 131.40 &rarr; "typical miss is about PHP 131"</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">02</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Compare training and test error to check overfitting</p>
+              <p class="text-xs text-slate-600 mt-1">A model that does much better on training data than on new data has memorized noise. Compute the gap and the gap as a percentage of the training RMSE. A gap above about 30% to 40% of the training RMSE is a warning sign.</p>
+              <div class="mt-2 bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[11px] text-slate-700">168 &minus; 120 = 48 &rarr; 48 / 120 = <strong>40%</strong> &rarr; warning</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">03</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Know why k-fold cross-validation is more reliable</p>
+              <p class="text-xs text-slate-600 mt-1">One train-test split depends on which rows happened to land in the test set. k-fold CV tests on k different folds and averages the results, so the estimate is steadier.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">04</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Read regression coefficients as "per one unit"</p>
+              <p class="text-xs text-slate-600 mt-1">The intercept is the predicted value when every predictor is 0. A slope is the change in the prediction for one more unit of that predictor. For a 0/1 variable, the coefficient is the difference between the two groups, holding the other predictors fixed.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">05</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Predict by hand from coefficients</p>
+              <p class="text-xs text-slate-600 mt-1">Prediction = intercept + slope1 &times; x1 + slope2 &times; x2 + &hellip; Put 0 or 1 in for yes/no variables.</p>
+              <div class="mt-2 bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[11px] text-slate-700">210 + 6.50(80) + 480(1) = <strong>1,210</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">06</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">What-if tables answer planning questions</p>
+              <p class="text-xs text-slate-600 mt-1">Each row is a scenario. Compare rows to see which conditions give the highest or lowest prediction.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">07</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Monte Carlo shows a range of outcomes, not one number</p>
+              <p class="text-xs text-slate-600 mt-1"><code class="code-font text-indigo-700">rnorm(N, mean, sd)</code> draws from a normal distribution; <code class="code-font text-indigo-700">runif(N, min, max)</code> draws evenly between two values. P(loss) is the share of simulated days with profit below 0. The 5th percentile is the value that 95% of simulated days stay above.</p>
+              <div class="mt-2 bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[11px] text-slate-700">P(loss) 8.4% &rarr; about 8 of 100 days; 5th pct &minus;650 &rarr; 95 days stay above &minus;650</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">08</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Know the confusion matrix by heart</p>
+              <p class="text-xs text-slate-600 mt-1">Find TN, FP, FN, and TP in the table before computing anything, and check which axis is "predicted" and which is "actual."</p>
+              <div class="mt-2 bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[11px] text-slate-700">Rows = predicted, columns = actual &rarr; [1,1] TN, [1,2] FN, [2,1] FP, [2,2] TP</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4 md:col-span-2">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">09</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Accuracy can hide a weak model</p>
+              <p class="text-xs text-slate-600 mt-1">Always compare it with a baseline that predicts the most common class for everyone. If the model barely beats that baseline, look at recall for the class you care about.</p>
+              <div class="mt-2 bg-rose-50 border border-rose-200 rounded-lg p-2.5 text-[11px] text-rose-900">Model 86% vs baseline 85% &rarr; only 1 point better, and recall is just 40%</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-square-root-variable text-indigo-600"></i> Formulas to know</h3>
+          <div class="space-y-1.5 text-xs code-font">
+            <div class="flex justify-between gap-3 border-b border-slate-100 pb-1.5"><span class="text-slate-600">MAE</span><span class="text-slate-900 font-medium">mean(|actual &minus; predicted|)</span></div>
+            <div class="flex justify-between gap-3 border-b border-slate-100 pb-1.5"><span class="text-slate-600">RMSE</span><span class="text-slate-900 font-medium">sqrt(mean((actual &minus; predicted)&sup2;))</span></div>
+            <div class="flex justify-between gap-3 border-b border-slate-100 pb-1.5"><span class="text-slate-600">Gap %</span><span class="text-slate-900 font-medium">(test &minus; train) / train &times; 100</span></div>
+            <div class="flex justify-between gap-3 border-b border-slate-100 pb-1.5"><span class="text-slate-600">Accuracy</span><span class="text-slate-900 font-medium">(TP + TN) / Total</span></div>
+            <div class="flex justify-between gap-3"><span class="text-slate-600">Recall</span><span class="text-slate-900 font-medium">TP / (TP + FN)</span></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-tree text-emerald-600"></i> Training vs test accuracy (trees)</h3>
+          <p class="text-xs text-slate-700">Deeper trees fit training data more closely. A tree with near-perfect training accuracy and much lower test accuracy is <strong>overfitting</strong>. A tree with similar training and test accuracy generalizes better, even if its training accuracy is lower.</p>
+          <div class="mt-3 bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-[11px] text-emerald-900 code-font">
+            Gap in points = training accuracy &minus; test accuracy
+          </div>
+        </div>
+      </div>
+
+      <div id="practice-B"></div>
+      <div id="practice-C"></div>
+    </section>
+
+    <!-- ===================== MODULE 6 ===================== -->
+    <section id="view-m6" class="hidden space-y-6">
+
+      <div class="bg-indigo-900 rounded-2xl p-5 text-white shadow-sm">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">Module 06 &bull; Analytics Communication and Ethics</span>
+        <h2 class="text-xl font-bold mt-0.5">Plain-language reporting, bias in models, the Data Privacy Act (RA 10173)</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 text-center">
+          <div class="bg-indigo-800/60 rounded-xl p-3 border border-indigo-600/40">
+            <div class="text-lg font-bold text-amber-300">6 of 10</div>
+            <div class="text-[10px] text-indigo-200 mt-0.5">plain language keeps the exact share</div>
+          </div>
+          <div class="bg-indigo-800/60 rounded-xl p-3 border border-indigo-600/40">
+            <div class="text-lg font-bold text-amber-300">4</div>
+            <div class="text-[10px] text-indigo-200 mt-0.5">types of bias to name</div>
+          </div>
+          <div class="bg-indigo-800/60 rounded-xl p-3 border border-indigo-600/40">
+            <div class="text-lg font-bold text-amber-300">5</div>
+            <div class="text-[10px] text-indigo-200 mt-0.5">RA 10173 principles</div>
+          </div>
+          <div class="bg-indigo-800/60 rounded-xl p-3 border border-indigo-600/40">
+            <div class="text-lg font-bold text-amber-300">SCQA</div>
+            <div class="text-[10px] text-indigo-200 mt-0.5">Situation, Complication, Question, Answer</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-list-ol text-indigo-600"></i>
+        <h3 class="text-sm font-bold text-slate-900">The six rules, each with the sentence you would actually write</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">01</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Translate every technical term before you present it</p>
+              <p class="text-xs text-slate-600 mt-1">Say what the number means for the person making the decision, using their words and units.</p>
+              <div class="mt-2 bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[11px] text-slate-700">"RMSE = PHP 289" &rarr; "Predictions are typically within PHP 290 of actual revenue."</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">02</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Plain language still has to be correct</p>
+              <p class="text-xs text-slate-600 mt-1">Keep the right number or share (for example, "6 out of 10"), and add what the reader should do about it.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">03</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Know the four types of bias</p>
+              <p class="text-xs text-slate-600 mt-1">Be able to name one from a short description (table below).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">04</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Watch for proxy variables</p>
+              <p class="text-xs text-slate-600 mt-1">A predictor can look neutral but still carry information about a protected or sensitive trait. A model can learn unfair patterns through it.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4 md:col-span-2">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">05</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Know the RA 10173 principles</p>
+              <p class="text-xs text-slate-600 mt-1">And know which one applies when data collected for one purpose is wanted for another: <strong class="text-rose-700">Legitimate Purpose</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-row bg-white rounded-xl border border-slate-200 p-4 md:col-span-2">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 shrink-0 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">06</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Also review the five-part report structure, the five chart rules, and the SCQA opening</p>
+              <p class="text-xs text-slate-600 mt-1">Situation, Complication, Question, Answer: open a report by naming the situation, the problem in it, the question that follows, and your answer.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-language text-sky-600"></i> From technical to plain language</h3>
+          <div class="table-scroll">
+          <table class="w-full text-xs border border-slate-200">
+            <thead class="bg-slate-100 text-slate-800 font-semibold">
+              <tr><th class="p-2 border text-left">Technical</th><th class="p-2 border text-left">Plain language</th></tr>
+            </thead>
+            <tbody class="text-slate-700">
+              <tr><td class="p-2 border code-font text-[11px]">RMSE = PHP 289</td><td class="p-2 border">Predictions are typically within PHP 290 of actual revenue.</td></tr>
+              <tr><td class="p-2 border code-font text-[11px]">Shadow price of burner time = PHP 4.50/min</td><td class="p-2 border">Each extra minute of cooking time would add PHP 4.50 in daily revenue.</td></tr>
+              <tr><td class="p-2 border code-font text-[11px]">P(profit &lt; 0) = 1.3%</td><td class="p-2 border">Less than a 1-in-75 chance of losing money on any given day.</td></tr>
+              <tr><td class="p-2 border code-font text-[11px]">&beta;&#8321; = 44.87 for num_customers</td><td class="p-2 border">Each additional customer brings in about PHP 45 more in daily revenue.</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-people-arrows text-rose-600"></i> Four types of bias</h3>
+          <div class="table-scroll">
+          <table class="w-full text-xs border border-slate-200">
+            <tbody class="text-slate-700">
+              <tr><td class="p-2 border bg-slate-50 font-semibold w-32">Historical</td><td class="p-2 border">Past decisions in the data were already unfair, and the model learns them.</td></tr>
+              <tr><td class="p-2 border bg-slate-50 font-semibold">Sampling</td><td class="p-2 border">The training data does not represent everyone the model will be used on.</td></tr>
+              <tr><td class="p-2 border bg-slate-50 font-semibold">Confirmation</td><td class="p-2 border">The analyst designs the model to confirm a belief, or reports only the results that fit it.</td></tr>
+              <tr><td class="p-2 border bg-slate-50 font-semibold">Algorithmic</td><td class="p-2 border">Proxy variables carry demographic information, so outcomes are unfair even with no protected trait in the model.</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm lg:col-span-2">
+          <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-shield-halved text-indigo-600"></i> RA 10173 principles</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="font-semibold text-slate-900">Transparency</span><p class="text-slate-600 mt-0.5">People are told what personal data is collected, by whom, and for what purpose.</p></div>
+            <div class="p-2.5 rounded-lg bg-rose-50 border border-rose-200"><span class="font-semibold text-rose-900">Legitimate Purpose</span><p class="text-rose-800 mt-0.5">Data is used only for the specific purpose it was collected for.</p></div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="font-semibold text-slate-900">Proportionality</span><p class="text-slate-600 mt-0.5">Collect only the data the purpose needs.</p></div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="font-semibold text-slate-900">Security</span><p class="text-slate-600 mt-0.5">Protect the data from loss and unauthorized access.</p></div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><span class="font-semibold text-slate-900">Accountability</span><p class="text-slate-600 mt-0.5">The organization stays responsible, even when processing is outsourced.</p></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="practice-D"></div>
+      <div id="practice-E"></div>
+    </section>
+
+    <!-- ===================== MOCK EXAM ===================== -->
+    <section id="view-exam" class="hidden space-y-6">
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap justify-between items-center gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Comprehensive mock exam</span>
+          <h2 class="text-lg font-bold text-slate-900">BAT 402 Final Mastery Test</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+          <div class="bg-slate-100 px-3 py-1.5 rounded-lg text-slate-700">Progress: <span id="exam-progress" class="font-bold text-indigo-700">0/17</span></div>
+          <div class="bg-emerald-50 px-3 py-1.5 rounded-lg text-emerald-800">Score: <span id="exam-score" class="font-bold">0</span> / <span id="exam-total">0</span></div>
+          <button onclick="resetExam()" class="tap px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg transition"><i class="fa-solid fa-arrow-rotate-right mr-1"></i> Reset</button>
+        </div>
+      </div>
+      <div id="quiz-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ===================== CHECKLIST ===================== -->
+    <section id="view-checklist" class="hidden space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-clipboard-check text-indigo-600"></i> Last-day checklist</h2>
+        <p class="text-xs text-slate-500 mb-4">Tick each one you can do on paper, without notes. All twelve come from the PDF checklist.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs" id="checklist-container"></div>
+        <div class="mt-4 p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900">
+          <strong id="checklist-count">0 of 12 ready.</strong> Anything unticked is what you review tonight: each one has a matching rule and a practice item in Modules 4 to 6.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4">
+      BAT 402: Fundamentals of Analytics Modeling &bull; Final Exam Reviewer
+    </div>
+  </footer>
+
+<script>
+  /* ---------- tabs ---------- */
+  function switchTab(id) {
+    ['start','m4','m5','m6','exam','checklist'].forEach(v => {
+      document.getElementById('view-' + v).classList.add('hidden');
+      const b = document.getElementById('tab-' + v);
+      b.classList.remove('bg-indigo-700','text-white','shadow-sm');
+      b.classList.add('text-indigo-200');
+    });
+    document.getElementById('view-' + id).classList.remove('hidden');
+    const a = document.getElementById('tab-' + id);
+    a.classList.add('bg-indigo-700','text-white','shadow-sm');
+    a.classList.remove('text-indigo-200');
+    const activeBtn = document.getElementById('tab-' + id);
+    /* on a phone the tabs scroll: bring the chosen one into view */
+    const nav = activeBtn.parentElement;
+    if (nav && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = activeBtn.offsetLeft - 8;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  }
+
+  /* ---------- practice sets, all answers from the PDF ---------- */
+  const sets = [
+    {
+      key: 'A', mount: 'practice-A', module: 'Module 4', tone: 'indigo',
+      title: 'Practice A \u00b7 Module 4', heading: 'A home bakery\u2019s daily plan',
+      scenario: 'A home bakery makes trays of pandesal (P) and ensaymada (E). Profit is <strong>PHP 70 per tray of P</strong> and <strong>PHP 90 per tray of E</strong>. Each tray uses flour (30 g for P, 50 g for E; 2,700 g available) and oven time (4 min for P, 6 min for E; 320 min available). At most 50 trays of P and 40 trays of E can be sold. Use the output in the Module 4 section.',
+      items: [
+        { q: 'How many trays of each should the bakery make, and what is the maximum profit?',
+          hint: 'Read result$objval for the profit, and result$solution for the tray counts \u2014 P first, then E, in the same order as obj.',
+          need: [/50/, /20/, /5300/],
+          sol: '<strong>50 trays of P and 20 trays of E. Maximum profit = PHP 5,300.</strong>' },
+        { q: 'How much flour does the plan use? Show your computation.',
+          hint: 'Multiply each flour coefficient by its optimal value, then add: 30 \u00d7 (trays of P) + 50 \u00d7 (trays of E).',
+          need: [/2500/, /g|gram/],
+          sol: '30(50) + 50(20) = 1,500 + 1,000 = <strong>2,500 g</strong>. (Slack 200 g, since 2,700 \u2212 2,500 = 200.)' },
+        { q: 'Which constraints are binding? How much of each non-binding resource is left?',
+          hint: 'A constraint is binding when its slack is 0. Look at the Slack column.',
+          need: [/oven ?time|oventime/, /demand_?p|demand p/, /200/, /20/],
+          sol: 'Binding: <strong>OvenTime and Demand_P</strong>. Left over: <strong>200 g of flour</strong> and room for <strong>20 more trays of E</strong>.' },
+        { q: 'A neighbor offers 20 extra minutes of oven time per day for PHP 250. Is the new limit within the valid range? Should the bakery accept?',
+          hint: 'New limit = 320 + 20. Check it against Valid_From 200 and Valid_To 344, then compare 20 \u00d7 shadow price with the PHP 250 cost.',
+          need: [/340/, /accept|yes/, /50/],
+          sol: 'New limit = <strong>340 min, inside 200 to 344</strong>, so the shadow price holds. Extra profit = 20 \u00d7 15 = PHP 300. Net gain = 300 \u2212 250 = <strong>PHP 50. Accept.</strong>' },
+        { q: 'Would buying more flour raise the profit? Why?',
+          hint: 'Check the flour row: what is its slack, and what is its shadow price?',
+          need: [/no|not/, /0/, /unused|left|slack|200/],
+          sol: '<strong>No.</strong> Flour is not binding (shadow price 0); <strong>200 g is already unused</strong>.' }
+      ]
+    },
+    {
+      key: 'B', mount: 'practice-B', module: 'Module 5', tone: 'indigo',
+      title: 'Practice B \u00b7 Module 5', heading: 'A print shop\u2019s earnings model',
+      scenario: 'A campus print shop models daily earnings (PHP) from the number of print orders and whether it is exam week (1 = yes).<div class="mt-2 bg-slate-900 text-slate-200 rounded-lg p-3 code-font text-[11px] overflow-x-auto">(Intercept)  num_orders  is_exam_week<br>&nbsp;&nbsp;&nbsp;210.00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6.50&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;480.00<br><br>Train RMSE: 120.00 | Test RMSE: 168.00 | Test MAE: 131.40<br>5-Fold CV RMSE: 159.20</div>',
+      items: [
+        { q: 'Predict earnings for 80 orders during exam week. Show your computation.',
+          hint: 'Prediction = intercept + slope1 \u00d7 orders + slope2 \u00d7 exam week. Exam week is 1.',
+          need: [/1210/],
+          sol: '210 + 6.50(80) + 480(1) = 210 + 520 + 480 = <strong>PHP 1,210</strong>' },
+        { q: 'What does the 480.00 mean in plain language?',
+          hint: 'It multiplies a 0/1 variable, so it is a difference between two groups, not a per-unit rate.',
+          need: [/480/, /exam/, /more|higher|extra/],
+          sol: 'During exam week, the shop earns <strong>about PHP 480 more per day</strong> than in a regular week with the same number of orders.' },
+        { q: 'Compute the gap and the gap as a percentage of the train RMSE. Is the model overfitting?',
+          hint: 'Gap = test \u2212 train. Gap % = gap \u00f7 train \u00d7 100, then compare with 30% to 40%.',
+          need: [/48/, /40/, /yes|overfit/],
+          sol: 'Gap = 168 \u2212 120 = PHP 48. Gap % = 48 / 120 \u00d7 100 = <strong>40%</strong>. Yes, this is above the warning level, so the model <strong>shows signs of overfitting</strong>.' },
+        { q: 'Which is the more reliable estimate of future error, the test RMSE or the CV RMSE? Why?',
+          hint: 'One split depends on which rows landed in the test set; how many folds does CV average?',
+          need: [/cv/, /averag|five|5.?fold|k.?fold/],
+          sol: 'The <strong>CV RMSE</strong>. It averages five validation folds instead of relying on one split.' }
+      ]
+    },
+    {
+      key: 'C', mount: 'practice-C', module: 'Module 5', tone: 'indigo',
+      title: 'Practice C \u00b7 Module 5', heading: 'A t-shirt sale simulation',
+      scenario: 'Output from a Monte Carlo simulation of one sale day:<div class="mt-2 bg-slate-900 text-slate-200 rounded-lg p-3 code-font text-[11px]">Mean profit:&nbsp; PHP 2140<br>P(loss):&nbsp;&nbsp;&nbsp;&nbsp; 8.4 %<br>5th pct:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PHP -650</div>',
+      items: [
+        { q: 'Out of 100 such sale days, about how many would lose money?',
+          hint: 'P(loss) is already a percentage of simulated days.',
+          need: [/8/],
+          sol: '<strong>About 8 days out of 100.</strong>' },
+        { q: 'Complete: \u201cOn 95 out of 100 days, profit is above PHP ____.\u201d',
+          hint: 'The 5th percentile is the value that 95% of simulated days stay above.',
+          need: [/-?650/],
+          sol: '<strong>PHP \u2212650.</strong> On the worst 5% of days, the sale loses at least PHP 650.' },
+        { q: 'The officers will push through only if the chance of a loss is below 5%. Should they?',
+          hint: 'Compare 8.4% with the 5% rule they set.',
+          need: [/no|not/, /8\.4|5/],
+          sol: '<strong>No.</strong> An 8.4% chance of a loss is not below 5%.' }
+      ]
+    },
+    {
+      key: 'D', mount: 'practice-D', module: 'Modules 5 and 6', tone: 'rose',
+      title: 'Practice D \u00b7 Modules 5 and 6', heading: 'A machine breakdown alert',
+      scenario: 'A factory model predicts whether a machine will break down this week (1 = BREAKDOWN). Test results for 100 machine-weeks (<strong>rows = predicted, columns = actual</strong>):<div class="mt-2 inline-block bg-slate-900 text-slate-200 rounded-lg p-3 code-font text-[11px]">              Actual<br>Predicted&nbsp;&nbsp;&nbsp;&nbsp; 0&nbsp;&nbsp;&nbsp;&nbsp; 1<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0&nbsp;&nbsp;&nbsp; 80&nbsp;&nbsp;&nbsp;&nbsp; 9<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1&nbsp;&nbsp;&nbsp;&nbsp; 5&nbsp;&nbsp;&nbsp;&nbsp; 6</div>',
+      items: [
+        { q: 'Compute the accuracy and the recall for the BREAKDOWN class.',
+          hint: 'Name the cells first: TN = 80, FN = 9, FP = 5, TP = 6. Accuracy = (TP+TN)/Total, Recall = TP/(TP+FN).',
+          need: [/86/, /40/],
+          sol: 'TN = 80, FN = 9, FP = 5, TP = 6. Accuracy = (6 + 80) / 100 = <strong>86%</strong>. Recall = 6 / (6 + 9) = <strong>40%</strong>.' },
+        { q: 'What is the accuracy of a baseline that predicts \u201cno breakdown\u201d every week? What does the comparison tell the plant manager?',
+          hint: 'A do-nothing baseline gets every actual 0 right and every actual 1 wrong.',
+          need: [/85/, /1|barely|only/],
+          sol: 'Baseline = (80 + 5) / 100 = <strong>85%</strong>. The model is only <strong>1 point more accurate</strong> than always saying \u201cno breakdown\u201d, so accuracy makes it look better than it is at catching breakdowns.' },
+        { q: 'Rewrite the recall as one plain-language sentence for the plant manager.',
+          hint: 'Turn 40% into \u201cx out of 10\u201d and add what the manager should do.',
+          need: [/4/],
+          sol: '\u201cThe alert catches only <strong>4 out of 10</strong> machines that will break down, so regular checks are still needed for the rest.\u201d' }
+      ]
+    },
+    {
+      key: 'E', mount: 'practice-E', module: 'Module 6', tone: 'rose',
+      title: 'Practice E \u00b7 Module 6', heading: 'A scholarship screening model',
+      scenario: 'A foundation trains a model on ten years of past scholarship decisions. Predictors include grades, family income, and the name of the high school attended.',
+      items: [
+        { q: 'Which predictor could act as a proxy for a family\u2019s economic status? What type of bias could it create?',
+          hint: 'A proxy looks neutral but carries hidden information about a sensitive trait.',
+          need: [/school/, /algorithmic/],
+          sol: '<strong>The name of the high school attended.</strong> It can create <strong>algorithmic bias</strong>.' },
+        { q: 'Past selection committees favored applicants from a few private schools. What type of bias does this put into the data?',
+          hint: 'The unfairness is already inside the past decisions themselves.',
+          need: [/historical/],
+          sol: '<strong>Historical bias</strong>: the past decisions themselves were unfair.' },
+        { q: 'A partner bank asks for the applicants\u2019 records to offer them student loans. Which RA 10173 principle is most directly involved, and what must the foundation do first?',
+          hint: 'The data was collected for scholarships, not loans. Which principle covers using data only for the purpose it was collected for?',
+          need: [/legitimate/, /consent|tell|inform|permission|ask/],
+          sol: '<strong>Legitimate Purpose.</strong> The records were collected for scholarships, not loan offers, so the foundation must tell applicants about the new purpose and get their consent before sharing.' }
+      ]
+    }
+  ];
+
+  const toneMap = {
+    indigo: { head: 'bg-indigo-50 border-indigo-200', label: 'text-indigo-900', chip: 'bg-indigo-200 text-indigo-900' },
+    rose: { head: 'bg-rose-50 border-rose-200', label: 'text-rose-900', chip: 'bg-rose-200 text-rose-900' }
+  };
+
+  function renderSets() {
+    sets.forEach(s => {
+      const mount = document.getElementById(s.mount);
+      if (!mount) return;
+      const t = toneMap[s.tone] || toneMap.indigo;
+      mount.innerHTML = `
+        <div class="rounded-2xl border ${t.head} p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider ${t.label}">${s.title}</span>
+              <h3 class="text-sm font-bold text-slate-900 mt-0.5">${s.heading}</h3>
+            </div>
+            <span class="px-2 py-0.5 rounded ${t.chip} text-[11px] font-bold">${s.items.length} items \u00b7 ${s.module}</span>
+          </div>
+          <p class="text-xs text-slate-700 mt-2 leading-relaxed">${s.scenario}</p>
+        </div>
+        <div class="space-y-3 mt-3">
+          ${s.items.map((it, i) => `
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 shrink-0 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center justify-center mt-0.5">${i + 1}</span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs font-semibold text-slate-900">${it.q}</p>
+                  <div class="flex flex-col sm:flex-row gap-2 mt-2">
+                    <input id="ans-${s.key}-${i}" type="text" oninput="resetItem('${s.key}',${i})" onkeydown="if(event.key==='Enter'){event.preventDefault();checkItem('${s.key}',${i});}" placeholder="Type your answer (value, decision, or one sentence)" class="flex-1 min-w-0 bg-slate-50 border border-slate-300 text-slate-800 text-xs px-3 py-2 rounded-lg outline-none focus:border-indigo-500 focus:bg-white">
+                    <div class="flex flex-wrap gap-1.5 shrink-0">
+                      <button id="check-${s.key}-${i}" onclick="checkItem('${s.key}', ${i})" class="tap flex-1 sm:flex-none px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-medium">Check</button>
+                      <button id="hintbtn-${s.key}-${i}" onclick="showHint('${s.key}', ${i})" class="tap flex-1 sm:flex-none px-3 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg text-xs font-medium"><i class="fa-regular fa-lightbulb mr-1"></i>Hint</button>
+                      <button id="reveal-${s.key}-${i}" onclick="revealItem('${s.key}', ${i})" class="tap px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-xs"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                  </div>
+                  <div id="hint-${s.key}-${i}" class="hidden mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900"><strong>Hint:</strong> ${it.hint}</div>
+                  <div id="fb-${s.key}-${i}" class="hidden mt-2 p-2.5 rounded-lg text-[11px]"></div>
+                  <div id="sol-${s.key}-${i}" class="hidden mt-2 p-2.5 rounded-lg bg-slate-900 text-slate-200 text-[11px] code-font"><span class="text-slate-400 font-sans">Answer: </span>${it.sol}</div>
+                </div>
+              </div>
+            </div>`).join('')}
+        </div>`;
+    });
+  }
+
+  function findItem(key, i) {
+    const s = sets.find(x => x.key === key);
+    return { set: s, item: s.items[i] };
+  }
+
+  function norm(v) {
+    var s = v.toLowerCase().replace(/,/g, '').replace(/\u2212/g, '-');
+    // pad every number so "20" cannot match inside "1200"
+    s = s.replace(/-?\d+(?:\.\d+)?/g, function (m) { return ' ' + m + ' '; });
+    return s.replace(/\s+/g, ' ').trim();
+  }
+
+  // typing again clears the old verdict so a re-check reflects the new text
+  function resetItem(key, i) {
+    var input = document.getElementById(`ans-${key}-${i}`);
+    var fb = document.getElementById(`fb-${key}-${i}`);
+    var sol = document.getElementById(`sol-${key}-${i}`);
+    input.classList.remove('border-emerald-400', 'bg-emerald-50', 'border-rose-400');
+    input.classList.add('border-slate-300');
+    fb.className = 'hidden mt-2 p-2.5 rounded-lg text-[11px]';
+    fb.innerHTML = '';
+    sol.classList.add('hidden');
+  }
+
+  // A need-pattern that is only a number must match that exact number,
+  // so "1200" never satisfies a required "20" and "80" never satisfies "0".
+  function needMatches(r, val) {
+    const src = r.source;
+    if (!/[a-z]/i.test(src)) {
+      const num = src.replace(/\\/g, '').replace(/[^0-9.]/g, '');
+      if (/^\d+(?:\.\d+)?$/.test(num)) {
+        const found = val.match(/-?\d+(?:\.\d+)?/g) || [];
+        return found.some(n => parseFloat(n) === parseFloat(num));
+      }
+    }
+    return r.test(val);
+  }
+
+  function checkItem(key, i) {
+    const { item } = findItem(key, i);
+    const input = document.getElementById(`ans-${key}-${i}`);
+    const fb = document.getElementById(`fb-${key}-${i}`);
+    const sol = document.getElementById(`sol-${key}-${i}`);
+    const val = norm(input.value);
+    fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200');
+
+    if (!val) {
+      fb.classList.add('bg-amber-50', 'text-amber-900', 'border', 'border-amber-200');
+      fb.innerHTML = 'Type your answer first, then press Check.';
+      return;
+    }
+
+    const missing = item.need.filter(r => !needMatches(r, val));
+    if (missing.length === 0) {
+      input.classList.remove('border-slate-300', 'border-rose-400');
+      input.classList.add('border-emerald-400', 'bg-emerald-50');
+      fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+      fb.innerHTML = '<strong><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Correct.</strong> Here is the full answer to compare wording and units:';
+      sol.classList.remove('hidden');
+    } else {
+      input.classList.remove('border-slate-300', 'border-emerald-400', 'bg-emerald-50');
+      input.classList.add('border-rose-400');
+      fb.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
+      fb.innerHTML = '<strong><i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i>Not quite yet.</strong> ' +
+        (missing.length >= 2 ? 'Something is missing: check that you included every value the question asks for, plus the decision.' : 'One part is still missing \u2014 check the units, the number, or the decision/person you were asked about.') +
+        ' Press <strong>Hint</strong> if you want a nudge.';
+    }
+  }
+
+  function showHint(key, i) {
+    document.getElementById(`hint-${key}-${i}`).classList.toggle('hidden');
+  }
+
+  function revealItem(key, i) {
+    document.getElementById(`sol-${key}-${i}`).classList.toggle('hidden');
+  }
+
+  /* ---------- mock exam ---------- */
+  const examQuestions = [
+    { topic: 'Optimization', q: 'In an lpSolve result, what does <code class="code-font">result$objval</code> contain?',
+      opts: [
+        { t: 'The best value of the objective function, such as the maximum profit.', c: true, e: 'objval is the optimal objective value; result$solution holds the decision variables in the order of obj.' },
+        { t: 'The list of optimal values of the decision variables.', c: false, e: 'That is result$solution.' },
+        { t: 'The shadow price of each constraint.', c: false, e: 'Shadow prices come from the dual values, not objval.' },
+        { t: 'The slack of each constraint.', c: false, e: 'Slack is reported per constraint row.' }
+      ] },
+    { topic: 'Optimization', q: 'A constraint row shows a slack of 0. What does that mean?',
+      opts: [
+        { t: 'The constraint is binding and is what limits the objective.', c: true, e: 'Slack = limit \u2212 use, so 0 means the resource is fully used.' },
+        { t: 'The constraint was never reached and has spare capacity.', c: false, e: 'Spare capacity shows as positive slack.' },
+        { t: 'The shadow price must also be 0.', c: false, e: 'Binding constraints are the ones with non-zero shadow prices.' },
+        { t: 'The solution is infeasible.', c: false, e: 'Infeasibility is a different status entirely.' }
+      ] },
+    { topic: 'Optimization', q: 'Why does a non-binding constraint have a shadow price of 0?',
+      opts: [
+        { t: 'More of a resource you already have leftover adds nothing to the profit.', c: true, e: 'Extra units cannot help while some of the limit is still unused.' },
+        { t: 'Because its valid range is NA.', c: false, e: 'The NA range is a consequence of the zero price, not the reason.' },
+        { t: 'Because the objective is being minimized.', c: false, e: 'This holds for maximization too.' },
+        { t: 'Because the coefficient of that resource is negative.', c: false, e: 'Signs of coefficients are unrelated.' }
+      ] },
+    { topic: 'Optimization', q: 'OvenTime has a shadow price of PHP 15/min with a valid range of 200 to 344. The bakery can buy 20 extra minutes for PHP 250 (new limit 340). What should it do?',
+      opts: [
+        { t: 'Accept: 340 is inside 200\u2013344, extra profit is PHP 300, so the net gain is PHP 50.', c: true, e: 'Extra profit = 20 \u00d7 15 = 300; net gain = 300 \u2212 250 = 50 > 0, and the limit is inside the range.' },
+        { t: 'Reject: the new limit falls outside the valid range.', c: false, e: '340 is inside 200 to 344.' },
+        { t: 'Accept only if the new limit is below 320.', c: false, e: 'The test is the valid range, not the original limit.' },
+        { t: 'Reject: a shadow price of 0 means the extra time is worthless.', c: false, e: 'PHP 15/min is not 0; that is the flour row.' }
+      ] },
+    { topic: 'Evaluation', q: 'What is the difference between MAE and RMSE?',
+      opts: [
+        { t: 'MAE averages the size of the errors; RMSE squares the errors first, so large misses count more.', c: true, e: 'Both are in the outcome\u2019s unit and both are lower-is-better.' },
+        { t: 'MAE squares the errors; RMSE averages them.', c: false, e: 'The order is the other way round.' },
+        { t: 'RMSE is a percentage; MAE is in pesos.', c: false, e: 'Both are in the outcome\u2019s own unit.' },
+        { t: 'RMSE is always smaller than MAE.', c: false, e: 'RMSE is generally larger when errors vary a lot.' }
+      ] },
+    { topic: 'Evaluation', q: 'Train RMSE is 120.00 and test RMSE is 168.00. What is the gap as a percentage of the training RMSE, and what does it mean?',
+      opts: [
+        { t: '40%, which is above the 30\u201340% warning level, so the model shows signs of overfitting.', c: true, e: 'Gap = 48; 48/120 \u00d7 100 = 40%.' },
+        { t: '28.6%, which is safe.', c: false, e: 'That divides by the test value instead of the training value.' },
+        { t: '48%, which means the model is definitely broken.', c: false, e: 'The gap in pesos is 48; the percentage needs dividing by the train RMSE.' },
+        { t: '40%, which means the model generalizes well.', c: false, e: 'A large gap points the other way.' }
+      ] },
+    { topic: 'Evaluation', q: 'Why is k-fold cross-validation a more reliable estimate than one train-test split?',
+      opts: [
+        { t: 'It tests on k different folds and averages the results, so the estimate does not depend on one lucky or unlucky split.', c: true, e: 'A single split leans on which rows happened to land in the test set.' },
+        { t: 'It trains on 100% of the data, so the model is stronger.', c: false, e: 'Each fold is still held out for testing.' },
+        { t: 'It removes the need for a test set forever.', c: false, e: 'It is an estimate of error, not a replacement for good practice.' },
+        { t: 'It always gives a lower error value.', c: false, e: 'It gives a steadier value, which can be higher than a lucky split.' }
+      ] },
+    { topic: 'Evaluation', q: 'A coefficient of 480.00 belongs to <code class="code-font">is_exam_week</code>, a 0/1 variable. How do you read it?',
+      opts: [
+        { t: 'During exam week the prediction is about PHP 480 higher, holding the other predictors fixed.', c: true, e: 'For a 0/1 variable, the coefficient is the gap between the two groups.' },
+        { t: 'Each extra order adds PHP 480.', c: false, e: 'That is the num_orders slope, 6.50.' },
+        { t: 'Exam week causes exactly PHP 480 of sales by itself.', c: false, e: 'It is a predicted difference, not a guaranteed amount.' },
+        { t: 'The intercept is PHP 480.', c: false, e: 'The intercept is 210.00.' }
+      ] },
+    { topic: 'Evaluation', q: 'With (Intercept) 210.00, num_orders 6.50, is_exam_week 480.00, predict earnings for 80 orders in exam week.',
+      opts: [
+        { t: 'PHP 1,210', c: true, e: '210 + 6.50(80) + 480(1) = 210 + 520 + 480 = 1,210.' },
+        { t: 'PHP 730', c: false, e: 'This forgets the 480 exam-week term.' },
+        { t: 'PHP 1,010', c: false, e: 'This forgets the intercept.' },
+        { t: 'PHP 690', c: false, e: 'This forgets both the intercept and the exam-week term.' }
+      ] },
+    { topic: 'Evaluation', q: 'A simulation gives P(loss) = 8.4%. What does that mean?',
+      opts: [
+        { t: 'About 8 out of 100 simulated days lose money.', c: true, e: 'P(loss) is the share of simulated days with profit below 0.' },
+        { t: 'The worst possible loss is 8.4% of the profit.', c: false, e: 'That is not what the probability describes.' },
+        { t: 'Profit is guaranteed to be above PHP 8.40.', c: false, e: 'It is a share of days, not an amount.' },
+        { t: 'The 5th percentile is 8.4.', c: false, e: 'The 5th percentile is a value, for example \u2212650.' }
+      ] },
+    { topic: 'Evaluation', q: 'A simulation reports a 5th percentile of PHP \u2212650. How do you state it?',
+      opts: [
+        { t: 'On 95 out of 100 days, profit is above \u2212650.', c: true, e: 'The 5th percentile is the value 95% of simulated days stay above.' },
+        { t: 'The average profit is \u2212650.', c: false, e: 'The mean is reported separately (PHP 2,140).' },
+        { t: 'Exactly 5 days lose PHP 650.', c: false, e: 'It is a cutoff, not a count of identical losses.' },
+        { t: 'The maximum profit is \u2212650.', c: false, e: 'It is a low-end value, not the maximum.' }
+      ] },
+    { topic: 'Classification', q: 'In <code class="code-font">table(Predicted = pred, Actual = actual)</code>, which cell is the false positive?',
+      opts: [
+        { t: '[2,1]: predicted 1 but actually 0.', c: true, e: 'Rows are predicted, columns are actual, so row 2 col 1 is a false alarm.' },
+        { t: '[1,2]: predicted 0 but actually 1.', c: false, e: 'That is a false negative.' },
+        { t: '[1,1]: predicted 0 and actually 0.', c: false, e: 'That is the true negative.' },
+        { t: '[2,2]: predicted 1 and actually 1.', c: false, e: 'That is the true positive.' }
+      ] },
+    { topic: 'Classification', q: 'A model reaches 86% accuracy; always predicting \u201cno breakdown\u201d gives 85%. What should you conclude?',
+      opts: [
+        { t: 'The model barely beats the baseline, so check recall for the class you care about.', c: true, e: 'Here recall on breakdowns is only 40%, so most breakdowns are missed.' },
+        { t: '86% is high enough, so the model is ready to deploy.', c: false, e: 'Accuracy hides the weak class.' },
+        { t: 'The baseline is invalid and should be ignored.', c: false, e: 'The baseline is the whole point of the comparison.' },
+        { t: 'The model is overfitting because the two numbers are close.', c: false, e: 'Overfitting is measured by the train-test gap.' }
+      ] },
+    { topic: 'Classification', q: 'TN 80, FN 9, FP 5, TP 6. What are the accuracy and the recall for the positive class?',
+      opts: [
+        { t: 'Accuracy 86% and recall 40%.', c: true, e: '(6+80)/100 = 86%; 6/(6+9) = 40%.' },
+        { t: 'Accuracy 86% and recall 54.5%.', c: false, e: '54.5% divides TP by TP+FP, which is precision.' },
+        { t: 'Accuracy 40% and recall 86%.', c: false, e: 'The two metrics are swapped.' },
+        { t: 'Accuracy 80% and recall 40%.', c: false, e: 'Accuracy includes the 6 true positives.' }
+      ] },
+    { topic: 'Communication', q: 'Which is the best plain-language version of \u201cRMSE = PHP 289\u201d?',
+      opts: [
+        { t: 'Predictions are typically within about PHP 290 of actual revenue.', c: true, e: 'It keeps the number and puts it in the reader\u2019s own unit.' },
+        { t: 'The root mean squared error is 289.', c: false, e: 'That is the same jargon, just spelled out.' },
+        { t: 'The model is 289% accurate.', c: false, e: 'That misstates the metric.' },
+        { t: 'The model is good.', c: false, e: 'Plain language must stay correct and keep the number.' }
+      ] },
+    { topic: 'Ethics', q: 'A model uses the high school attended, which leaks family income information and produces unfair outcomes. Which type of bias is this?',
+      opts: [
+        { t: 'Algorithmic bias through a proxy variable.', c: true, e: 'No protected trait is in the model, but a predictor carries it anyway.' },
+        { t: 'Historical bias.', c: false, e: 'Historical bias is unfairness already inside past decisions.' },
+        { t: 'Sampling bias.', c: false, e: 'Sampling bias is training data that does not represent the population.' },
+        { t: 'Confirmation bias.', c: false, e: 'Confirmation bias is the analyst steering the study.' }
+      ] },
+    { topic: 'Ethics', q: 'Records collected for scholarship screening are requested by a bank for loan offers. Which RA 10173 principle applies, and what comes first?',
+      opts: [
+        { t: 'Legitimate Purpose: tell applicants about the new purpose and get their consent first.', c: true, e: 'Data may only be used for the purpose it was collected for.' },
+        { t: 'Security: encrypt the records and share them.', c: false, e: 'Encryption does not create a lawful purpose.' },
+        { t: 'Proportionality: share only some of the records.', c: false, e: 'Collecting less data does not fix a new purpose.' },
+        { t: 'Accountability: the bank is responsible, so the foundation may share freely.', c: false, e: 'Accountability does not remove the purpose limit.' }
+      ] }
+  ];
+
+  const userAnswers = {};
+
+  function renderExam() {
+    const list = document.getElementById('quiz-list');
+    list.innerHTML = examQuestions.map((q, idx) => `
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm" id="q-card-${idx}">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">Question ${idx + 1} \u00b7 ${q.topic}</span>
+          <span id="q-badge-${idx}" class="text-xs font-semibold text-slate-400">Unanswered</span>
+        </div>
+        <h3 class="text-sm font-semibold text-slate-900 mb-3">${q.q}</h3>
+        <div class="space-y-2">
+          ${q.opts.map((o, oi) => `
+            <button onclick="answer(${idx}, ${oi})" id="q-btn-${idx}-${oi}" class="w-full text-left p-3 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 transition flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px] shrink-0 mt-0.5 font-bold">${String.fromCharCode(65 + oi)}</span>
+              <span>${o.t}</span>
+            </button>`).join('')}
+        </div>
+        <div id="q-expl-${idx}" class="hidden mt-3 p-3 rounded-xl text-xs"></div>
+      </div>`).join('');
+    document.getElementById('exam-progress').innerText = `0/${examQuestions.length}`;
+    document.getElementById('exam-total').innerText = examQuestions.length;
+  }
+
+  function answer(qi, oi) {
+    if (userAnswers[qi] !== undefined) return;
+    userAnswers[qi] = oi;
+    const q = examQuestions[qi];
+    const right = q.opts[oi].c;
+    q.opts.forEach((o, i) => {
+      const b = document.getElementById(`q-btn-${qi}-${i}`);
+      b.disabled = true;
+      b.classList.remove('hover:bg-slate-50');
+      if (o.c) b.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'font-semibold');
+      else if (i === oi) b.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+    });
+    const ex = document.getElementById(`q-expl-${qi}`);
+    ex.classList.remove('hidden');
+    ex.classList.add(right ? 'bg-emerald-50' : 'bg-rose-50', right ? 'text-emerald-900' : 'text-rose-900', 'border', right ? 'border-emerald-200' : 'border-rose-200');
+    ex.innerHTML = right
+      ? `<strong><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Correct.</strong> ${q.opts[oi].e}`
+      : `<strong><i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i>Incorrect.</strong> ${q.opts[oi].e}`;
+    document.getElementById(`q-badge-${qi}`).innerHTML = right
+      ? '<span class="text-emerald-600 font-bold"><i class="fa-solid fa-check"></i> Correct</span>'
+      : '<span class="text-rose-600 font-bold"><i class="fa-solid fa-xmark"></i> Incorrect</span>';
+    stats();
+  }
+
+  function stats() {
+    const done = Object.keys(userAnswers).length;
+    let right = 0;
+    examQuestions.forEach((q, i) => { if (userAnswers[i] !== undefined && q.opts[userAnswers[i]].c) right++; });
+    document.getElementById('exam-progress').innerText = `${done}/${examQuestions.length}`;
+    document.getElementById('exam-score').innerText = right;
+  }
+
+  function resetExam() {
+    for (const k in userAnswers) delete userAnswers[k];
+    renderExam();
+    stats();
+  }
+
+  /* ---------- checklist ---------- */
+  const checklist = [
+    'Find binding constraints from slack',
+    'Use a shadow price with its valid range',
+    'Compute net gain from buying more of a resource',
+    'Explain RMSE and MAE in pesos',
+    'Compute the overfitting gap as a percentage',
+    'Say why CV beats a single split',
+    'Predict by hand from coefficients',
+    'Read P(loss) and the 5th percentile',
+    'Compute accuracy, recall, and a baseline',
+    'Write one plain-language sentence',
+    'Name the four types of bias',
+    'Match a case to an RA 10173 principle'
+  ];
+
+  function renderChecklist() {
+    const box = document.getElementById('checklist-container');
+    box.innerHTML = checklist.map((c, i) => `
+      <label class="flex items-start space-x-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
+        <input type="checkbox" onchange="countChecklist()" class="mt-0.5 rounded text-indigo-600 focus:ring-indigo-500 h-4 w-4">
+        <span class="text-slate-700 select-none">${i + 1}. ${c}</span>
+      </label>`).join('');
+    countChecklist();
+  }
+
+  function countChecklist() {
+    const total = document.querySelectorAll('#checklist-container input[type=checkbox]').length;
+    const done = document.querySelectorAll('#checklist-container input[type=checkbox]:checked').length;
+    document.getElementById('checklist-count').innerText = `${done} of ${total} ready.`;
+  }
+
+  renderSets();
+  renderExam();
+  renderChecklist();
+  stats();
+
+  /* open the tab named in the address (#m5, #exam ...) so a slot can be bookmarked */
+  (function openFromHash() {
+    const id = (location.hash || '').replace('#', '');
+    if (['start','m4','m5','m6','exam','checklist'].includes(id)) switchTab(id);
+  })();
+</script>
+</body>
+</html>
