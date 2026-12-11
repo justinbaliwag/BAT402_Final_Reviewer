@@ -184,21 +184,6 @@
         </div>
       </div>
 
-      <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5 text-xs text-slate-200 code-font shadow-sm">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
-          <span class="text-slate-400 font-sans text-[11px]"><i class="fa-solid fa-terminal text-emerald-400 mr-2"></i>Reading this kind of output</span>
-          <span class="text-[10px] text-slate-500 font-sans">used in Practice A</span>
-        </div>
-        <div class="text-emerald-300">Max Profit: PHP 5300</div>
-        <div class="text-sky-300">[1] 50 20 <span class="text-slate-500"># values of P and E, same order as obj</span></div>
-        <pre class="mt-2 text-slate-300 overflow-x-auto">  Constraint Slack Shadow Valid_From Valid_To
-1      Flour   200      0         NA       NA
-2   OvenTime     0     15        200      344
-3   Demand_P     0     10         20       80
-4   Demand_E    20      0         NA       NA</pre>
-        <p class="text-slate-400 mt-2 font-sans text-[11px]"><strong class="text-slate-200">NA</strong> under Valid_From and Valid_To means the shadow price is 0, so no range applies.</p>
-      </div>
-
       <div class="flex items-center gap-2">
         <i class="fa-solid fa-list-ol text-indigo-600"></i>
         <h3 class="text-sm font-bold text-slate-900">The seven rules, each with the number from the output</h3>
@@ -279,6 +264,21 @@
           </div>
         </div>
 
+      </div>
+
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5 text-xs text-slate-200 code-font shadow-sm">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+          <span class="text-slate-400 font-sans text-[11px]"><i class="fa-solid fa-terminal text-emerald-400 mr-2"></i>Reading this kind of output</span>
+          <span class="text-[10px] text-slate-500 font-sans">used in Practice A</span>
+        </div>
+        <div class="text-emerald-300">Max Profit: PHP 5300</div>
+        <div class="text-sky-300">[1] 50 20 <span class="text-slate-500"># values of P and E, same order as obj</span></div>
+        <pre class="mt-2 text-slate-300 overflow-x-auto">  Constraint Slack Shadow Valid_From Valid_To
+1      Flour   200      0         NA       NA
+2   OvenTime     0     15        200      344
+3   Demand_P     0     10         20       80
+4   Demand_E    20      0         NA       NA</pre>
+        <p class="text-slate-400 mt-2 font-sans text-[11px]"><strong class="text-slate-200">NA</strong> under Valid_From and Valid_To means the shadow price is 0, so no range applies.</p>
       </div>
 
       <div id="practice-A"></div>
